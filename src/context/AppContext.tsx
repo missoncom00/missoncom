@@ -19,6 +19,7 @@ export interface Partner {
   name: string;
   description: string;
   image: string;
+  url?: string;
 }
 
 export interface Activity {
@@ -126,6 +127,7 @@ const defaultState: AppState = {
         name: '은혜교회',
         description: '청년 사역을 함께하는 든든한 동역자',
         image: 'https://picsum.photos/seed/church/400/300',
+        url: 'http://gracechurch.example.com',
       },
       {
         id: '2',
@@ -133,6 +135,7 @@ const defaultState: AppState = {
         name: '(주)믿음기업',
         description: '선교를 위해 물심양면으로 지원하는 기업',
         image: 'https://picsum.photos/seed/company/400/300',
+        url: 'http://faithcorp.example.com',
       },
     ],
     activities: [

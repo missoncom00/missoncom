@@ -623,6 +623,20 @@ export default function AdminDashboard() {
                         </div>
                       </div>
                       <div>
+                        <label className="block text-sm font-medium text-gray-700 mb-1">사이트 링크 (URL)</label>
+                        <input
+                          type="url"
+                          value={partner.url || ''}
+                          onChange={(e) => {
+                            const newPartners = [...tempState.content.partners];
+                            newPartners[index].url = e.target.value;
+                            setTempState({ ...tempState, content: { ...tempState.content, partners: newPartners } });
+                          }}
+                          placeholder="https://example.com"
+                          className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-green-500 focus:border-green-500"
+                        />
+                      </div>
+                      <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1">설명</label>
                         <textarea
                           rows={2}

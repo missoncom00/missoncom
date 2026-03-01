@@ -39,23 +39,41 @@ export default function Partners() {
                 {category}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                {(partners as typeof state.content.partners).map((partner) => (
-                  <div key={partner.id} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
-                    <div className="h-48 bg-gray-100 flex items-center justify-center p-6">
-                      {partner.image ? (
-                        <img src={partner.image} alt={partner.name} className="max-h-full max-w-full object-contain" referrerPolicy="no-referrer" />
-                      ) : (
-                        <span className="text-gray-400 font-medium">로고 없음</span>
-                      )}
+                {(partners as typeof state.content.partners).map((partner) => {
+                  const CardContent = () => (
+                    <>
+                      <div className="h-48 bg-gray-100 flex items-center justify-center p-6">
+                        {partner.image ? (
+                          <img src={partner.image} alt={partner.name} className="max-h-full max-w-full object-contain" referrerPolicy="no-referrer" />
+                        ) : (
+                          <span className="text-gray-400 font-medium">로고 없음</span>
+                        )}
+                      </div>
+                      <div className="p-6">
+                        <h3 className="text-xl font-bold text-gray-900 mb-2">{partner.name}</h3>
+                        <p className="text-gray-600 text-sm leading-relaxed">
+                          {partner.description}
+                        </p>
+                      </div>
+                    </>
+                  );
+
+                  return partner.url ? (
+                    <a 
+                      key={partner.id} 
+                      href={partner.url} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow block"
+                    >
+                      <CardContent />
+                    </a>
+                  ) : (
+                    <div key={partner.id} className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow">
+                      <CardContent />
                     </div>
-                    <div className="p-6">
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">{partner.name}</h3>
-                      <p className="text-gray-600 text-sm leading-relaxed">
-                        {partner.description}
-                      </p>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </section>
           ))}
