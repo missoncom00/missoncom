@@ -1,18 +1,19 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 import { Instagram, Youtube, Mail, BookOpen } from 'lucide-react';
 
 export default function Footer() {
   const { state, isAdmin, setIsAdmin } = useAppContext();
+  const navigate = useNavigate();
 
   const handleAdminClick = () => {
     if (isAdmin) {
       // Already logged in, go to dashboard
-      window.location.href = '/admin';
+      navigate('/admin');
     } else {
       // Open login modal (we'll implement this via state or route)
-      window.location.href = '/admin-login';
+      navigate('/admin-login');
     }
   };
 
